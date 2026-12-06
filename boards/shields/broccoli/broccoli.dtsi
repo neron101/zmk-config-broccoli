@@ -94,7 +94,8 @@
     // https://github.com/zmkfirmware/zephyr/blob/v3.5.0%2Bzmk-fixes/include/zephyr/dt-bindings/input/input-event-codes.h#L245
     trackball: trackball@0 {
         status = "disabled";
-        compatible = "pixart,pmw3610";
+        compatible = "cormoran,pmw3610";  /* DYA Studio 対応の cormoran 版ドライバ（Zephyr 4.1） */
+        settings-id = "trackball";
         reg = <0>;
         spi-max-frequency = <2000000>;
         irq-gpios = <&gpio0 10 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
