@@ -1,3 +1,8 @@
+/* DYA Studio / ZMK Studio で Mod-Tap・Layer-Tap など全ビヘイビアを使えるようにする */
+#ifndef ZMK_BEHAVIORS_KEEP_ALL
+#define ZMK_BEHAVIORS_KEEP_ALL
+#endif
+
 // This file was generated from a template. Edit it to match your keyboard.
 // See https://zmk.dev/docs/development/hardware-integration/new-shield for more instructions.
 
@@ -70,8 +75,9 @@
         };
     };
 
-    combos {
-        compatible = "zmk,combos";
+    /* コンボ（DYA Studio の「コンボ」タブから編集・追加できます） */
+    runtime_combo_defaults {
+        compatible = "cormoran,runtime-combo-defaults";
 
         Eisu {
             bindings = <&kp LANGUAGE_2>;
@@ -165,17 +171,8 @@
     };
 
     behaviors {
-        auto_caps_word: auto_caps_word {
-            compatible = "zmk,behavior-auto-caps-word";
-            #binding-cells = <0>;
-            continue-list = <INT1 BACKSPACE DELETE>;
-            display-name = "Auto Caps Word";
-            auto-activate-upper-count = <3>;
-        };
-
         hmr_l: hmr_l {
             compatible = "zmk,behavior-hold-tap";
-            label = "HMR_L";
             bindings = <&kp>, <&kp>;
 
             #binding-cells = <2>;
@@ -188,7 +185,6 @@
 
         hmr_r: hmr_r {
             compatible = "zmk,behavior-hold-tap";
-            label = "HMR_R";
             bindings = <&kp>, <&kp>;
 
             #binding-cells = <2>;
@@ -201,7 +197,6 @@
 
         lt_thumb: lt_thumb {
             compatible = "zmk,behavior-hold-tap";
-            label = "LT_THUMB";
             bindings = <&mo>, <&kp>;
 
             #binding-cells = <2>;
@@ -210,7 +205,6 @@
 
         lt_arrow: lt_arrow {
             compatible = "zmk,behavior-hold-tap";
-            label = "LT_ARROW";
             bindings = <&mo>, <&kp>;
 
             #binding-cells = <2>;
@@ -221,7 +215,6 @@
 
         lt_scroll: lt_scroll {
             compatible = "zmk,behavior-hold-tap";
-            label = "LT_SCROLL";
             #binding-cells = <2>;
             tapping-term-ms = <300>;
             flavor = "tap-preferred";
@@ -233,7 +226,6 @@
 
         hmr_l_2: hmr_l_2 {
             compatible = "zmk,behavior-hold-tap";
-            label = "HMR_L_2";
             bindings = <&kp>, <&kp>;
 
             #binding-cells = <2>;
@@ -247,7 +239,6 @@
 
         hmr_r_2: hmr_r_2 {
             compatible = "zmk,behavior-hold-tap";
-            label = "HMR_R_2";
             bindings = <&kp>, <&kp>;
 
             #binding-cells = <2>;
@@ -261,7 +252,6 @@
 
         hmr_num_l: hmr_num_l {
             compatible = "zmk,behavior-hold-tap";
-            label = "HMR_NUM_L";
             bindings = <&kp>, <&kp>;
 
             #binding-cells = <2>;
@@ -275,7 +265,6 @@
 
         hmr_num_r: hmr_num_r {
             compatible = "zmk,behavior-hold-tap";
-            label = "HMR_NUM_R";
             bindings = <&kp>, <&kp>;
 
             #binding-cells = <2>;
@@ -289,11 +278,4 @@
     };
 };
 
-&trackball_listener {
-    input-processors = <&zip_xy_swap_mapper &zip_xy_transform INPUT_TRANSFORM_X_INVERT>;
-
-    scroller {
-        layers = <3>;
-        input-processors = <&zip_xy_swap_mapper &zip_xy_transform INPUT_TRANSFORM_X_INVERT &zip_xy_to_scroll_mapper &zip_scroll_scaler 1 16>;
-    };
-};
+/* トラックボールの入力処理は broccoli_left.overlay へ移動（DYA Studio で調整可能） */
