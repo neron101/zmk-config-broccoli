@@ -22,6 +22,38 @@
         ;
 };
 
+/* broccoli.dtsi の RC(row,col) 展開が終わった後に include する */
+#include <input/processors/runtime-input-processor.dtsi>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+#include <dt-bindings/zmk/input_transform.h>
+
+/* 元ファームのトラックボール向き（XY入れ替え＋X反転）は維持。
+   ドライバでしていた 30 度の回転補正は DYA Studio で変えられる runtime input processor に移した */
+&mouse_runtime_input_processor {
+    rotation-degrees = <330>;
+};
+
+/* スクロール: Layer 3 のみ。元ファームの 1/16 と同じ倍率 */
+&scroll_runtime_input_processor {
+    scale-multiplier = <1>;
+    scale-divisor = <16>;
+    rotation-degrees = <330>;
+    active-layers = <0x00000008>;
+};
+
 &trackball_listener {
     status = "okay";
+    input-processors =
+        <&zip_xy_swap_mapper>,
+        <&zip_xy_transform INPUT_TRANSFORM_X_INVERT>,
+        <&mouse_runtime_input_processor>;
+
+    scroller {
+        layers = <3>;
+        input-processors =
+            <&zip_xy_swap_mapper>,
+            <&zip_xy_transform INPUT_TRANSFORM_X_INVERT>,
+            <&zip_xy_to_scroll_mapper>,
+            <&scroll_runtime_input_processor>;
+    };
 };
